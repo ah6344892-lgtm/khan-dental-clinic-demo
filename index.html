@@ -6,6 +6,10 @@
 <title>Khan Dental Clinic — Kallur Kot, Bhakkar | Premium Dental Care</title>
 <meta name="description" content="Khan Dental Clinic, Kallur Kot Bhakkar. Painless premium dental care — implants, braces, whitening, root canal. WhatsApp appointment: +92 304 5976825">
 <meta name="theme-color" content="#04222e">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960" fetchpriority="high">
+<meta property="og:title" content="Khan Dental Clinic — Kallur Kot, Bhakkar">
+<meta property="og:description" content="Premium painless dental care. WhatsApp appointment: +92 304 5976825">
+<meta property="og:image" content="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=1200">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232dd4bf'/%3E%3Cstop offset='1' stop-color='%230ea5b7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='%2304222e'/%3E%3Cpath d='M50 18c-6-5-22-6-27 6-4 10 3 18 5 28 2 11 3 30 10 30 6 0 5-18 12-18s6 18 12 18c7 0 8-19 10-30 2-10 9-18 5-28-5-12-21-11-27-6z' fill='url(%23g)'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -217,6 +221,38 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
 .float::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(47,224,111,.55);animation:ring 2.2s ease-out infinite}
 @keyframes ring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
 
+
+/* ---------- premium photos ---------- */
+.hero-photo{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 44px 90px -32px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.28)}
+.hero-photo img{width:100%;height:520px;object-fit:cover;object-position:center;display:block;transform:scale(1.02);animation:heroZoom 14s ease-in-out infinite alternate}
+@keyframes heroZoom{to{transform:scale(1.1)}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,34,46,0) 42%,rgba(3,26,35,.88) 100%)}
+.hero-photo .photo-cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;color:#fff}
+.hero-photo .photo-cap h3{font-family:Georgia,serif;font-size:1.5rem;line-height:1.2}
+.hero-photo .photo-cap .stars{color:var(--gold2);letter-spacing:3px;margin-top:4px}
+.hero-photo .photo-cap .stars small{color:#d3ecf0;letter-spacing:0}
+.photo-slot{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);border-radius:16px;padding:6px 18px}
+.photo-slot .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.92rem}
+.photo-slot .row+.row{border-top:1px dashed rgba(255,255,255,.25)}
+.photo-slot span{color:#c6e6ea}.photo-slot b{color:#fff}.photo-slot .open{color:#2fe06f}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.gitem{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 44px -20px rgba(4,34,46,.4);aspect-ratio:3/3.6;background:#dceef0}
+.gitem img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gitem:hover img{transform:scale(1.09)}
+.gitem figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;color:#fff;font-weight:750;background:linear-gradient(180deg,transparent,rgba(3,26,35,.9));z-index:1}
+.gitem figcaption small{display:block;font-weight:600;color:#bfe6ea;font-size:.82rem}
+.doc-photo{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px;position:relative}
+.doc-photo img{width:100%;height:340px;object-fit:cover;object-position:center 30%;display:block}
+.doc-photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(3,26,35,.72);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 18px;font-weight:750;font-size:.9rem}
+.doc-photo figcaption small{display:block;color:#8ff2df;font-weight:600}
+.sys-photo{border-radius:26px;overflow:hidden;margin-top:44px;position:relative;box-shadow:0 30px 60px -26px rgba(0,0,0,.6)}
+.sys-photo img{width:100%;height:360px;object-fit:cover;object-position:center 35%;display:block}
+.sys-photo figcaption{position:absolute;inset:auto 0 0;padding:60px 30px 24px;color:#fff;font-family:Georgia,serif;font-size:1.35rem;background:linear-gradient(180deg,transparent,rgba(3,26,35,.92))}
+.sys-photo figcaption small{display:block;font-family:system-ui,sans-serif;font-size:.92rem;color:#c6e6ea;margin-top:4px}
+.cta-banner{background:linear-gradient(120deg,rgba(3,26,35,.92),rgba(6,59,77,.82)),url("https://images.pexels.com/photos/3762402/pexels-photo-3762402.jpeg?auto=compress&cs=tinysrgb&w=1280") center/cover}
+@media(max-width:920px){.gallery{grid-template-columns:repeat(2,1fr)}.hero-photo img{height:440px}.gitem{aspect-ratio:3/3.4}}
+@media(max-width:520px){.gallery{gap:12px}.hero-photo img{height:400px}.doc-photo img{height:270px}.sys-photo img{height:280px}}
+
 /* reveal animation */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -282,20 +318,18 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
 
       <div class="visual rv in d1">
         <div class="chip c1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>100% Sterilized<small>Har patient ke liye alag tools</small></span></div>
-        <div class="glass">
-          <div class="smile">
-            <div class="smile-ring"><svg viewBox="0 0 100 100"><path d="M50 14c-7-6-25-7-31 7-5 11 3 20 6 32 2 12 3 33 11 33 7 0 6-20 14-20s7 20 14 20c8 0 9-21 11-33 3-12 11-21 6-32-6-14-24-13-31-7z" fill="#fff"/></svg></div>
-            <div>
-              <h3>Healthy Smile,<br>Confident Life</h3>
-              <div class="stars">★★★★★ <small>Patients ka bharosa</small></div>
+        <figure class="hero-photo">
+          <img src="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:920px) 92vw, 520px" width="960" height="640" alt="Khan Dental Clinic mein khush patient apni nayi muskurahat dekhti hui" fetchpriority="high" decoding="async">
+          <figcaption class="photo-cap">
+            <h3>Healthy Smile, Confident Life</h3>
+            <div class="stars">★★★★★ <small>Patients ka bharosa</small></div>
+            <div class="photo-slot">
+              <div class="row"><span>Clinic Timing</span><b>Mon–Sat • 9 AM – 9 PM</b></div>
+              <div class="row"><span>Appointment</span><b class="open">● WhatsApp par open</b></div>
+              <div class="row"><span>Location</span><b>Kallur Kot, Bhakkar</b></div>
             </div>
-          </div>
-          <div class="slot">
-            <div class="row"><span>Clinic Timing</span><b>Mon–Sat • 9 AM – 9 PM</b></div>
-            <div class="row"><span>Appointment</span><b class="open">● WhatsApp par open</b></div>
-            <div class="row"><span>Location</span><b>Kallur Kot, Bhakkar</b></div>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
         <div class="chip c2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span>Same-Day Appointment<small>Emergency dard ke liye</small></span></div>
       </div>
     </div>
@@ -331,6 +365,21 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   </div>
 </div></section>
 
+<!-- GALLERY -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="center rv">
+    <span class="kicker">Clinic Gallery</span>
+    <h2>Hamari Clinic, <em>Ek Nazar</em></h2>
+    <p class="sub">Modern equipment, saaf suthra mahol aur araam deh treatment — bilkul premium experience.</p>
+  </div>
+  <div class="gallery">
+    <figure class="gitem rv"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/34007058/pexels-photo-34007058.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Modern dental clinic mein dentist patient ki care karti hui"><figcaption>Modern Clinic<small>Latest dental equipment</small></figcaption></figure>
+    <figure class="gitem rv d1"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/3881296/pexels-photo-3881296.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist aur assistant patient ka checkup karte hue"><figcaption>Painless Checkup<small>Araam deh mahol</small></figcaption></figure>
+    <figure class="gitem rv d2"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/4636175/pexels-photo-4636175.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Braces ke saath muskurati hui patient"><figcaption>Braces &amp; Alignment<small>Seedhi, khoobsurat muskurahat</small></figcaption></figure>
+    <figure class="gitem rv d3"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/6812561/pexels-photo-6812561.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist patient ke daanton ka muaina karta hua"><figcaption>Expert Care<small>Har daant ki hifazat</small></figcaption></figure>
+  </div>
+</div></section>
+
 <!-- DOCTOR & TIMING -->
 <section id="doctor" class="alt"><div class="wrap split">
   <div class="rv">
@@ -345,7 +394,12 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
     </ul>
     <div class="cta"><a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20checkup%20karwana%20hai">Checkup Book Karein</a></div>
   </div>
-  <div class="panel rv d1">
+  <div class="rv d1">
+    <figure class="doc-photo">
+      <img loading="lazy" decoding="async" width="960" height="640" src="https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:920px) 92vw, 520px" alt="Khan Dental Clinic ke doctor modern clinic mein">
+      <figcaption>Expert Dental Team<small>Modern clinic • Kallur Kot, Bhakkar</small></figcaption>
+    </figure>
+  <div class="panel">
     <h3>Clinic Timings</h3>
     <p>Kallur Kot, Bhakkar — walk-in aur appointment dono available hain.</p>
     <div class="trow"><span>Monday – Saturday</span><b>9:00 AM – 9:00 PM</b></div>
@@ -353,6 +407,7 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
     <div class="trow"><span>Emergency</span><b>WhatsApp karein</b></div>
     <div class="trow"><span>WhatsApp</span><b>+92 304 5976825</b></div>
     <a class="btn btn-gold" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye">Abhi Appointment Lein</a>
+  </div>
   </div>
 </div></section>
 
@@ -368,6 +423,10 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
     <article class="card rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></div><h3>Smart Appointments</h3><p>WhatsApp se booking aur reminder message — intezar khatam, waqt par ilaj.</p></article>
     <article class="card rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Clear Billing</h3><p>Har charge wazeh bill par — installments aur payment history ek nazar mein.</p></article>
   </div>
+  <figure class="sys-photo rv">
+    <img loading="lazy" decoding="async" width="1280" height="720" src="https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=1280" srcset="https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=768 768w, https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=1280 1280w" sizes="(max-width:920px) 92vw, 1140px" alt="Dentist tablet par patient ka digital record dekhti hui">
+    <figcaption>Digital Patient Record<small>Tablet dashboard se appointment, record aur billing — sab organized</small></figcaption>
+  </figure>
   <div class="dash rv">
     <div class="dash-head"><b>Clinic Dashboard — Ek Nazar Mein</b><span class="live"><i></i> System Live</span></div>
     <div class="bars" id="bars">
@@ -459,7 +518,7 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   </div>
   <div class="copy">
     <span>© 2027 Khan Dental Clinic, Kallur Kot — Bhakkar</span>
-    <span>Demo website by <b>Zebtek Consultancy</b></span>
+    <span>Demo website by <b>Zebtek Consultancy</b> • Photos: Pexels (free license)</span>
   </div>
 </div></footer>
 
