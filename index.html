@@ -276,6 +276,77 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- language switcher + full responsive ---------- */
+.actions{display:flex;align-items:center;gap:12px}
+.lang-switch{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(45,212,191,.45);border-radius:999px;padding:3px;flex:none}
+.lang-switch button{border:0;background:transparent;color:#c6e6ea;font:inherit;font-size:.8rem;font-weight:750;padding:7px 13px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.lang-switch button.active{background:linear-gradient(135deg,var(--mint),var(--teal));color:#04222e}
+.lang-switch button:focus-visible,.burger:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.burger{display:none;border:1px solid rgba(45,212,191,.45);background:rgba(255,255,255,.08);color:#fff;width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1.15rem;line-height:1;flex:none}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+img{max-width:100%}
+@media(max-width:920px){
+  header{position:sticky}
+  .burger{display:grid;place-items:center}
+  .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(4,34,46,.97);padding:10px 20px 18px;border-bottom:1px solid rgba(45,212,191,.3);box-shadow:0 30px 50px -20px rgba(0,0,0,.5)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .menu a:last-child{border:0}
+  .visual{margin-top:26px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:54px 0}
+  .topbar{font-size:.76rem;text-align:center}
+  .topbar .wrap{justify-content:center}
+  .nav{gap:10px;padding:11px 0}
+  .logo{gap:9px;min-width:0}
+  .mark{width:42px;height:42px;border-radius:12px}
+  .mark svg{width:25px;height:25px}
+  .logo .name{font-size:1.02rem;white-space:nowrap}
+  .logo small{font-size:.56rem;letter-spacing:2px}
+  .actions{gap:8px;margin-left:auto}
+  .lang-switch button{padding:6px 9px;font-size:.74rem}
+  .nav .btn{padding:10px 12px;font-size:0;gap:0}
+  .nav .btn svg{width:20px;height:20px}
+  h1{font-size:2.35rem}
+  h2{font-size:1.75rem}
+  .hero{padding:44px 0 64px}
+  .hero p.lead{font-size:1rem}
+  .cta{gap:10px}
+  .cta .btn{flex:1 1 100%;justify-content:center;white-space:normal;text-align:center;padding:14px 18px}
+  .hero-points{gap:12px 16px;font-size:.85rem}
+  .chip{padding:10px 13px;font-size:.8rem;max-width:78vw}
+  .chip.c1{top:-18px;right:8px}
+  .chip.c2{bottom:-20px;left:8px}
+  .hero-photo .photo-cap{left:14px;right:14px;bottom:14px}
+  .photo-slot{padding:4px 13px}
+  .photo-slot .row{font-size:.84rem}
+  .stats{gap:10px;margin-top:46px}
+  .stat{padding:15px 16px}
+  .stat b{font-size:1.4rem}
+  .card,.quote,.step{padding:26px 22px}
+  .panel{padding:28px 24px}
+  .contact{padding:30px 22px;gap:26px}
+  .crow{flex-direction:column;gap:2px}
+  .crow b{text-align:left}
+  .dash{padding:20px 16px}
+  .bars{gap:6px;height:100px}
+  .gitem figcaption{padding:34px 14px 13px;font-size:.9rem}
+  details{padding:17px 19px}
+  .float{width:56px;height:56px;right:16px;bottom:16px}
+  .float svg{width:28px;height:28px}
+  footer.site{padding-bottom:96px}
+}
+@media(max-width:400px){
+  .logo small{display:none}
+  .logo .name{font-size:.95rem}
+  .lang-switch button{padding:6px 7px}
+  .gallery{grid-template-columns:1fr 1fr;gap:10px}
+  .stats{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -293,7 +364,14 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   <nav class="menu">
     <a href="#services">Services</a><a href="#doctor">Doctor &amp; Timing</a><a href="#system">Clinic System</a><a href="#reviews">Patients</a><a href="#contact">Contact</a>
   </nav>
+  <div class="actions">
+  <div class="lang-switch" role="group" aria-label="Language / Zabaan">
+    <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ur" aria-pressed="false">Roman Urdu</button>
+  </div>
   <a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.54 0 11.88-5.34 11.88-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>Appointment</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
 </div></header>
 
 <!-- HERO -->
@@ -303,34 +381,34 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
     <div class="hero-grid">
       <div class="rv in">
         <span class="badge"><span class="dot"></span> Premium Dental Care — Kallur Kot, Bhakkar</span>
-        <h1>Aapki Muskurahat,<br><em>Hamari Pehchan.</em></h1>
-        <p class="lead">Painless aur modern dental treatment ek hi jagah — implants, braces, whitening aur complete family dental care. Appointment sirf ek WhatsApp message par, intezar ke baghair.</p>
+        <h1>Your Smile,<br><em>Our Identity.</em></h1>
+        <p class="lead">Painless, modern dental treatment in one place — implants, braces, whitening and complete family dental care. Book your appointment with a single WhatsApp message, no waiting.</p>
         <div class="cta">
           <a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.54 0 11.88-5.34 11.88-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>WhatsApp Appointment</a>
-          <a class="btn btn-ghost" href="#services">Services Dekhein ↓</a>
+          <a class="btn btn-ghost" href="#services">View Services ↓</a>
         </div>
         <div class="hero-points">
           <span><i class="tick">✓</i> Painless Treatment</span>
           <span><i class="tick">✓</i> Sterilized Instruments</span>
-          <span><i class="tick">✓</i> Price Pehle Wazeh</span>
+          <span><i class="tick">✓</i> Clear Price Upfront</span>
         </div>
       </div>
 
       <div class="visual rv in d1">
-        <div class="chip c1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>100% Sterilized<small>Har patient ke liye alag tools</small></span></div>
+        <div class="chip c1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>100% Sterilized<small>Separate tools for every patient</small></span></div>
         <figure class="hero-photo">
-          <img src="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:920px) 92vw, 520px" width="960" height="640" alt="Khan Dental Clinic mein khush patient apni nayi muskurahat dekhti hui" fetchpriority="high" decoding="async">
+          <img src="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:920px) 92vw, 520px" width="960" height="640" alt="Happy patient admiring her new smile at Khan Dental Clinic" fetchpriority="high" decoding="async">
           <figcaption class="photo-cap">
             <h3>Healthy Smile, Confident Life</h3>
-            <div class="stars">★★★★★ <small>Patients ka bharosa</small></div>
+            <div class="stars">★★★★★ <small>Trusted by patients</small></div>
             <div class="photo-slot">
-              <div class="row"><span>Clinic Timing</span><b>Mon–Sat • 9 AM – 9 PM</b></div>
-              <div class="row"><span>Appointment</span><b class="open">● WhatsApp par open</b></div>
+              <div class="row"><span>Clinic Hours</span><b>Mon–Sat • 9 AM – 9 PM</b></div>
+              <div class="row"><span>Appointment</span><b class="open">● Open on WhatsApp</b></div>
               <div class="row"><span>Location</span><b>Kallur Kot, Bhakkar</b></div>
             </div>
           </figcaption>
         </figure>
-        <div class="chip c2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span>Same-Day Appointment<small>Emergency dard ke liye</small></span></div>
+        <div class="chip c2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></span><span>Same-Day Appointment<small>For emergency pain</small></span></div>
       </div>
     </div>
 
@@ -353,15 +431,15 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   <div class="center rv">
     <span class="kicker">Our Services</span>
     <h2>Complete Dental <em>Treatment</em></h2>
-    <p class="sub">Har umar ke patients ke liye modern, safe aur painless ilaj — saaf suthra mahol, sterilized instruments aur wazeh price ke saath.</p>
+    <p class="sub">Modern, safe and painless treatment for patients of all ages — in a clean environment, with sterilized instruments and clear pricing.</p>
   </div>
   <div class="grid">
-    <article class="card rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.2-1-4.2-1.2-5.2 1.2C6 6.2 7.4 7.8 7.9 9.9c.4 2 .5 5.6 1.9 5.6 1.2 0 1-3.4 2.2-3.4s1 3.4 2.2 3.4c1.4 0 1.5-3.6 1.9-5.6.5-2.1 1.9-3.7 1.1-5.7C16.2 1.8 13.2 2 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></div><h3>Dental Implants</h3><p>Missing daant ka permanent aur natural hal — mazboot, khoobsurat aur lambi umar wala.</p><span class="tag">Consultation par price</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20dental%20implant%20ki%20maloomat%20chahiye">Maloomat lein →</a></article>
-    <article class="card rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18"/><rect x="5" y="8.5" width="4" height="7" rx="1.2"/><rect x="10" y="8.5" width="4" height="7" rx="1.2"/><rect x="15" y="8.5" width="4" height="7" rx="1.2"/></svg></div><h3>Braces &amp; Alignment</h3><p>Tedhay daanton ko seedha karein — bachon aur baron dono ke liye orthodontic treatment.</p><span class="tag">Easy installments</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20braces%20ki%20maloomat%20chahiye">Maloomat lein →</a></article>
-    <article class="card rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.4 4.2L17 9.5l-4.6 1.3L11 15l-1.4-4.2L5 9.5l4.6-1.3z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div><h3>Teeth Whitening</h3><p>Ek hi sitting mein chamaktay safed daant — shaadi aur khaas mauqon ke liye perfect.</p><span class="tag">Same-day result</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20teeth%20whitening%20karwani%20hai">Maloomat lein →</a></article>
-    <article class="card rv"><span class="no">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M4 12h4l1.5-3 3 6L14 12h6"/></svg></div><h3>Root Canal (Painless)</h3><p>Dard ke baghair root canal — daant bachayein, dard khatam karein, cap ke saath complete.</p><span class="tag">Single visit option</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mere%20daant%20mein%20dard%20hai">Maloomat lein →</a></article>
-    <article class="card rv d1"><span class="no">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l-1-9 5.5 4L12 5l4.5 8L22 9l-1 9z"/><path d="M4 21h16"/></svg></div><h3>Crowns &amp; Bridges</h3><p>Tootay ya kamzor daant par mazboot aur bilkul natural-looking crown aur bridge.</p><span class="tag">Premium material</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20crown%20ki%20maloomat%20chahiye">Maloomat lein →</a></article>
-    <article class="card rv d2"><span class="no">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></div><h3>Kids Dentistry</h3><p>Bachon ke liye naram aur dostana ilaj — filling, cleaning aur fluoride treatment.</p><span class="tag">Child-friendly care</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20bachay%20ke%20daant%20ka%20checkup%20karwana%20hai">Maloomat lein →</a></article>
+    <article class="card rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.2-1-4.2-1.2-5.2 1.2C6 6.2 7.4 7.8 7.9 9.9c.4 2 .5 5.6 1.9 5.6 1.2 0 1-3.4 2.2-3.4s1 3.4 2.2 3.4c1.4 0 1.5-3.6 1.9-5.6.5-2.1 1.9-3.7 1.1-5.7C16.2 1.8 13.2 2 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></div><h3>Dental Implants</h3><p>A permanent, natural solution for a missing tooth — strong, beautiful and long-lasting.</p><span class="tag">Price on consultation</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20dental%20implant%20ki%20maloomat%20chahiye">Get Details →</a></article>
+    <article class="card rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18"/><rect x="5" y="8.5" width="4" height="7" rx="1.2"/><rect x="10" y="8.5" width="4" height="7" rx="1.2"/><rect x="15" y="8.5" width="4" height="7" rx="1.2"/></svg></div><h3>Braces &amp; Alignment</h3><p>Straighten crooked teeth — orthodontic treatment for both children and adults.</p><span class="tag">Easy installments</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20braces%20ki%20maloomat%20chahiye">Get Details →</a></article>
+    <article class="card rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.4 4.2L17 9.5l-4.6 1.3L11 15l-1.4-4.2L5 9.5l4.6-1.3z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div><h3>Teeth Whitening</h3><p>Bright white teeth in a single sitting — perfect for weddings and special occasions.</p><span class="tag">Same-day result</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20teeth%20whitening%20karwani%20hai">Get Details →</a></article>
+    <article class="card rv"><span class="no">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M4 12h4l1.5-3 3 6L14 12h6"/></svg></div><h3>Root Canal (Painless)</h3><p>Root canal without pain — save your tooth, end the pain, complete with a cap.</p><span class="tag">Single visit option</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mere%20daant%20mein%20dard%20hai">Get Details →</a></article>
+    <article class="card rv d1"><span class="no">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l-1-9 5.5 4L12 5l4.5 8L22 9l-1 9z"/><path d="M4 21h16"/></svg></div><h3>Crowns &amp; Bridges</h3><p>Strong, completely natural-looking crowns and bridges for broken or weak teeth.</p><span class="tag">Premium material</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20crown%20ki%20maloomat%20chahiye">Get Details →</a></article>
+    <article class="card rv d2"><span class="no">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></div><h3>Kids Dentistry</h3><p>Gentle, friendly treatment for children — fillings, cleaning and fluoride treatment.</p><span class="tag">Child-friendly care</span><br><a class="more" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20bachay%20ke%20daant%20ka%20checkup%20karwana%20hai">Get Details →</a></article>
   </div>
 </div></section>
 
@@ -369,14 +447,14 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
 <section style="padding-top:0"><div class="wrap">
   <div class="center rv">
     <span class="kicker">Clinic Gallery</span>
-    <h2>Hamari Clinic, <em>Ek Nazar</em></h2>
-    <p class="sub">Modern equipment, saaf suthra mahol aur araam deh treatment — bilkul premium experience.</p>
+    <h2>Our Clinic, <em>At a Glance</em></h2>
+    <p class="sub">Modern equipment, a clean environment and comfortable treatment — a truly premium experience.</p>
   </div>
   <div class="gallery">
-    <figure class="gitem rv"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/34007058/pexels-photo-34007058.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Modern dental clinic mein dentist patient ki care karti hui"><figcaption>Modern Clinic<small>Latest dental equipment</small></figcaption></figure>
-    <figure class="gitem rv d1"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/3881296/pexels-photo-3881296.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist aur assistant patient ka checkup karte hue"><figcaption>Painless Checkup<small>Araam deh mahol</small></figcaption></figure>
-    <figure class="gitem rv d2"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/4636175/pexels-photo-4636175.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Braces ke saath muskurati hui patient"><figcaption>Braces &amp; Alignment<small>Seedhi, khoobsurat muskurahat</small></figcaption></figure>
-    <figure class="gitem rv d3"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/6812561/pexels-photo-6812561.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist patient ke daanton ka muaina karta hua"><figcaption>Expert Care<small>Har daant ki hifazat</small></figcaption></figure>
+    <figure class="gitem rv"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/34007058/pexels-photo-34007058.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist caring for a patient in a modern dental clinic"><figcaption>Modern Clinic<small>Latest dental equipment</small></figcaption></figure>
+    <figure class="gitem rv d1"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/3881296/pexels-photo-3881296.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist and assistant examining a patient"><figcaption>Painless Checkup<small>Comfortable environment</small></figcaption></figure>
+    <figure class="gitem rv d2"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/4636175/pexels-photo-4636175.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Patient smiling with braces"><figcaption>Braces &amp; Alignment<small>A straight, beautiful smile</small></figcaption></figure>
+    <figure class="gitem rv d3"><img loading="lazy" decoding="async" width="640" height="768" src="https://images.pexels.com/photos/6812561/pexels-photo-6812561.jpeg?auto=compress&cs=tinysrgb&w=640" alt="Dentist examining a patient's teeth"><figcaption>Expert Care<small>Care for every tooth</small></figcaption></figure>
   </div>
 </div></section>
 
@@ -384,29 +462,29 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
 <section id="doctor" class="alt"><div class="wrap split">
   <div class="rv">
     <span class="kicker">Doctor &amp; Timing</span>
-    <h2>Apne Doctor se <em>Milein</em></h2>
-    <p class="sub">Khan Dental Clinic mein har patient ko waqt, tawajjo aur saaf mashwara milta hai. Pehle mukammal checkup, phir ilaj — koi jaldi nahi, koi chhupa charge nahi.</p>
+    <h2>Meet <em>Your Doctor</em></h2>
+    <p class="sub">At Khan Dental Clinic, every patient gets time, attention and honest advice. A complete checkup first, then treatment — no rushing, no hidden charges.</p>
     <ul class="check">
-      <li><i class="tick">✓</i> Har treatment se pehle mukammal checkup aur mashwara</li>
-      <li><i class="tick">✓</i> Sterilized instruments — har patient ke liye alag</li>
-      <li><i class="tick">✓</i> Ilaj ki price pehle wazeh, baad mein koi surprise nahi</li>
-      <li><i class="tick">✓</i> Emergency dard ke liye same-day appointment</li>
+      <li><i class="tick">✓</i> Complete checkup and advice before every treatment</li>
+      <li><i class="tick">✓</i> Sterilized instruments — separate for every patient</li>
+      <li><i class="tick">✓</i> Treatment price clear upfront, no surprises later</li>
+      <li><i class="tick">✓</i> Same-day appointment for emergency pain</li>
     </ul>
-    <div class="cta"><a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20checkup%20karwana%20hai">Checkup Book Karein</a></div>
+    <div class="cta"><a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20checkup%20karwana%20hai">Book a Checkup</a></div>
   </div>
   <div class="rv d1">
     <figure class="doc-photo">
-      <img loading="lazy" decoding="async" width="960" height="640" src="https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:920px) 92vw, 520px" alt="Khan Dental Clinic ke doctor modern clinic mein">
+      <img loading="lazy" decoding="async" width="960" height="640" src="https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=640 640w, https://images.pexels.com/photos/34007082/pexels-photo-34007082.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:920px) 92vw, 520px" alt="Doctor at Khan Dental Clinic in a modern clinic">
       <figcaption>Expert Dental Team<small>Modern clinic • Kallur Kot, Bhakkar</small></figcaption>
     </figure>
   <div class="panel">
     <h3>Clinic Timings</h3>
-    <p>Kallur Kot, Bhakkar — walk-in aur appointment dono available hain.</p>
+    <p>Kallur Kot, Bhakkar — both walk-ins and appointments are welcome.</p>
     <div class="trow"><span>Monday – Saturday</span><b>9:00 AM – 9:00 PM</b></div>
-    <div class="trow"><span>Sunday</span><b>Appointment par</b></div>
-    <div class="trow"><span>Emergency</span><b>WhatsApp karein</b></div>
+    <div class="trow"><span>Sunday</span><b>By appointment</b></div>
+    <div class="trow"><span>Emergency</span><b>Message on WhatsApp</b></div>
     <div class="trow"><span>WhatsApp</span><b>+92 304 5976825</b></div>
-    <a class="btn btn-gold" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye">Abhi Appointment Lein</a>
+    <a class="btn btn-gold" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye">Book Appointment Now</a>
   </div>
   </div>
 </div></section>
@@ -416,23 +494,23 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   <div class="rv">
     <span class="kicker">Clinic Management System</span>
     <h2>Modern Clinic, <em>Smart System</em></h2>
-    <p class="sub">Hamari clinic sirf ilaj mein nahi, system mein bhi modern hai — aapka record, appointment aur billing sab ek hi dashboard se mehfooz aur organized rehta hai.</p>
+    <p class="sub">Our clinic is modern not only in treatment but in its system too — your records, appointments and billing all stay safe and organized in one dashboard.</p>
   </div>
   <div class="grid">
-    <article class="card rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10h16"/></svg></div><h3>Patient Records</h3><p>Har patient ki history, X-ray aur treatment record digital — kabhi gum nahi hota.</p></article>
-    <article class="card rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></div><h3>Smart Appointments</h3><p>WhatsApp se booking aur reminder message — intezar khatam, waqt par ilaj.</p></article>
-    <article class="card rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Clear Billing</h3><p>Har charge wazeh bill par — installments aur payment history ek nazar mein.</p></article>
+    <article class="card rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10h16"/></svg></div><h3>Patient Records</h3><p>Every patient's history, X-rays and treatment records are digital — never lost.</p></article>
+    <article class="card rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></div><h3>Smart Appointments</h3><p>Booking and reminder messages on WhatsApp — no waiting, treatment on time.</p></article>
+    <article class="card rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>Clear Billing</h3><p>Every charge clear on your bill — installments and payment history at a glance.</p></article>
   </div>
   <figure class="sys-photo rv">
-    <img loading="lazy" decoding="async" width="1280" height="720" src="https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=1280" srcset="https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=768 768w, https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=1280 1280w" sizes="(max-width:920px) 92vw, 1140px" alt="Dentist tablet par patient ka digital record dekhti hui">
-    <figcaption>Digital Patient Record<small>Tablet dashboard se appointment, record aur billing — sab organized</small></figcaption>
+    <img loading="lazy" decoding="async" width="1280" height="720" src="https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=1280" srcset="https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=768 768w, https://images.pexels.com/photos/3952129/pexels-photo-3952129.jpeg?auto=compress&cs=tinysrgb&w=1280 1280w" sizes="(max-width:920px) 92vw, 1140px" alt="Dentist viewing a patient's digital record on a tablet">
+    <figcaption>Digital Patient Record<small>Appointments, records and billing from a tablet dashboard — all organized</small></figcaption>
   </figure>
   <div class="dash rv">
-    <div class="dash-head"><b>Clinic Dashboard — Ek Nazar Mein</b><span class="live"><i></i> System Live</span></div>
+    <div class="dash-head"><b>Clinic Dashboard — At a Glance</b><span class="live"><i></i> System Live</span></div>
     <div class="bars" id="bars">
       <i style="height:38%"></i><i style="height:55%"></i><i class="g" style="height:46%"></i><i style="height:68%"></i><i style="height:58%"></i><i class="g" style="height:80%"></i><i style="height:72%"></i><i style="height:92%"></i><i class="g" style="height:84%"></i><i style="height:100%"></i>
     </div>
-    <div class="dash-foot"><span>Appointments <b>organized</b></span><span>Patient records <b>digital</b></span><span>Billing <b>wazeh</b></span><span>Reminders <b>WhatsApp par</b></span></div>
+    <div class="dash-foot"><span>Appointments <b>organized</b></span><span>Patient records <b>digital</b></span><span>Billing <b>clear</b></span><span>Reminders <b>on WhatsApp</b></span></div>
   </div>
 </div></section>
 
@@ -440,13 +518,13 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
 <section id="reviews"><div class="wrap">
   <div class="center rv">
     <span class="kicker">Patient Experience</span>
-    <h2>Patients Kya <em>Kehte Hain</em></h2>
-    <p class="sub">Har muskurahat ke peechay ek kahani hai — araam, bharosa aur saaf ilaj ki.</p>
+    <h2>What Our <em>Patients Say</em></h2>
+    <p class="sub">Behind every smile is a story — of comfort, trust and honest treatment.</p>
   </div>
   <div class="grid">
-    <article class="quote rv"><span class="mark-q">“</span><div class="stars">★★★★★</div><p>Daant ke dard se bohat pareshan tha, lekin ilaj bilkul painless hua. Doctor sahab ne pehle sab samjhaya, phir araam se treatment kiya.</p><footer><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Dental Patient</b><span>Kallur Kot</span></span></footer></article>
-    <article class="quote rv d1"><span class="mark-q">“</span><div class="stars">★★★★★</div><p>WhatsApp par appointment li, waqt par bulaya gaya — koi lambi line nahi. Clinic saaf suthri hai aur price bhi pehle bata di gayi thi.</p><footer><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Dental Patient</b><span>Bhakkar</span></span></footer></article>
-    <article class="quote rv d2"><span class="mark-q">“</span><div class="stars">★★★★★</div><p>Bachay ke daant ka ilaj itnay araam se hua ke wo bilkul nahi dara. Ab poori family yahin checkup karwati hai.</p><footer><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Parent &amp; Patient</b><span>Kallur Kot</span></span></footer></article>
+    <article class="quote rv"><span class="mark-q">“</span><div class="stars">★★★★★</div><p>I was suffering badly from tooth pain, but the treatment was completely painless. The doctor explained everything first, then treated me with great care.</p><footer><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Dental Patient</b><span>Kallur Kot</span></span></footer></article>
+    <article class="quote rv d1"><span class="mark-q">“</span><div class="stars">★★★★★</div><p>I booked on WhatsApp and was called in on time — no long queues. The clinic is clean and the price was told to me upfront.</p><footer><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Dental Patient</b><span>Bhakkar</span></span></footer></article>
+    <article class="quote rv d2"><span class="mark-q">“</span><div class="stars">★★★★★</div><p>My child's tooth was treated so gently that he wasn't scared at all. Now our whole family comes here for checkups.</p><footer><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Parent &amp; Patient</b><span>Kallur Kot</span></span></footer></article>
   </div>
 </div></section>
 
@@ -454,38 +532,38 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
 <section class="alt" style="padding-top:0"><div class="wrap" style="padding-top:84px">
   <div class="center rv">
     <span class="kicker">Appointment</span>
-    <h2>Sirf 3 <em>Asaan Steps</em></h2>
+    <h2>Just 3 <em>Easy Steps</em></h2>
   </div>
   <div class="steps">
-    <article class="step rv"><div class="num">1</div><h3>WhatsApp Karein</h3><p>Button dabayein aur apna naam aur masla likh bhejein — bas itna sa kaam hai.</p></article>
-    <article class="step rv d1"><div class="num">2</div><h3>Waqt Confirm</h3><p>Clinic aapko munasib waqt confirm kar degi — koi lambi line, koi intezar nahi.</p></article>
-    <article class="step rv d2"><div class="num">3</div><h3>Ilaj Shuru</h3><p>Waqt par aayein, checkup karwayein aur apni muskurahat wapas payein.</p></article>
+    <article class="step rv"><div class="num">1</div><h3>Message on WhatsApp</h3><p>Tap the button and send your name and your problem — that's all it takes.</p></article>
+    <article class="step rv d1"><div class="num">2</div><h3>Time Confirmed</h3><p>The clinic will confirm a suitable time for you — no long queues, no waiting.</p></article>
+    <article class="step rv d2"><div class="num">3</div><h3>Treatment Begins</h3><p>Arrive on time, get your checkup, and get your smile back.</p></article>
   </div>
 
   <div class="faq rv">
-    <details><summary>Kya root canal mein dard hota hai?</summary><p>Nahi — modern anesthesia ke saath root canal bilkul painless hota hai. Zyada tar patients ek hi visit mein araam se ilaj karwa lete hain.</p></details>
-    <details><summary>Appointment kaisay milegi?</summary><p>Sirf WhatsApp par message karein: <b>+92 304 5976825</b>. Clinic aapko munasib waqt confirm kar degi. Walk-in patients bhi aa saktay hain.</p></details>
-    <details><summary>Kya ilaj ki price pehle pata chal jati hai?</summary><p>Ji haan — checkup ke baad mukammal price pehle wazeh bata di jati hai, taake baad mein koi surprise na ho. Kuch treatments par easy installments bhi available hain.</p></details>
-    <details><summary>Clinic ki timing kya hai?</summary><p>Monday se Saturday, subah 9 bajay se raat 9 bajay tak. Sunday ko appointment par, aur emergency mein WhatsApp par rabta karein.</p></details>
+    <details><summary>Does a root canal hurt?</summary><p>No — with modern anesthesia, a root canal is completely painless. Most patients are treated comfortably in a single visit.</p></details>
+    <details><summary>How do I get an appointment?</summary><p>Simply message us on WhatsApp: <b>+92 304 5976825</b>. The clinic will confirm a suitable time for you. Walk-in patients are also welcome.</p></details>
+    <details><summary>Will I know the treatment price beforehand?</summary><p>Yes — after your checkup, the complete price is clearly told to you upfront, so there are no surprises later. Easy installments are also available on some treatments.</p></details>
+    <details><summary>What are the clinic timings?</summary><p>Monday to Saturday, 9 AM to 9 PM. On Sunday by appointment, and for emergencies, contact us on WhatsApp.</p></details>
   </div>
 </div></section>
 
 <!-- CTA + CONTACT -->
 <section id="contact"><div class="wrap">
   <div class="cta-banner rv">
-    <h2>Daant Ka Dard Intezar Nahi Karta —<br><em style="font-style:italic;color:#f6d67c">Aap Bhi Na Karein</em></h2>
-    <p>Abhi WhatsApp par message karein, hum jald jawab dein ge aur aapka waqt confirm kar dein ge.</p>
+    <h2>Tooth Pain Doesn't Wait —<br><em style="font-style:italic;color:#f6d67c">Neither Should You</em></h2>
+    <p>Message us on WhatsApp now — we will reply soon and confirm your appointment time.</p>
     <div class="cta">
       <a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye">WhatsApp: +92 304 5976825</a>
-      <a class="btn btn-gold" href="tel:+923045976825">Call Karein</a>
+      <a class="btn btn-gold" href="tel:+923045976825">Call Now</a>
     </div>
   </div>
 
   <div class="contact rv" style="margin-top:34px">
     <div>
       <span class="kicker">Contact</span>
-      <h2>Aaj Hi <em>Appointment Lein</em></h2>
-      <p class="sub">Khan Dental Clinic — Kallur Kot, Bhakkar. Premium dental care, painless treatment aur WhatsApp appointment ke saath.</p>
+      <h2>Book Your <em>Appointment Today</em></h2>
+      <p class="sub">Khan Dental Clinic — Kallur Kot, Bhakkar. Premium dental care with painless treatment and WhatsApp appointments.</p>
       <div class="cta">
         <a class="btn btn-wa" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye">WhatsApp Message</a>
         <a class="btn btn-gold" href="tel:+923045976825">Call: +92 304 5976825</a>
@@ -494,7 +572,7 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
     <div>
       <div class="crow"><span>Address</span><b>Kallur Kot, Bhakkar</b></div>
       <div class="crow"><span>Timing</span><b>Mon–Sat, 9 AM – 9 PM</b></div>
-      <div class="crow"><span>Sunday</span><b>Appointment par</b></div>
+      <div class="crow"><span>Sunday</span><b>By appointment</b></div>
       <div class="crow"><span>WhatsApp</span><b>+92 304 5976825</b></div>
     </div>
   </div>
@@ -504,7 +582,7 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   <div class="cols">
     <div>
       <b class="serif" style="font-size:1.25rem">Khan Dental Clinic</b>
-      <p style="margin-top:10px;max-width:340px">Kallur Kot, Bhakkar mein premium dental care — painless treatment, sterilized instruments aur WhatsApp appointment.</p>
+      <p style="margin-top:10px;max-width:340px">Premium dental care in Kallur Kot, Bhakkar — painless treatment, sterilized instruments and WhatsApp appointments.</p>
     </div>
     <div>
       <h4>Services</h4>
@@ -522,7 +600,7 @@ footer.site h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px
   </div>
 </div></footer>
 
-<a class="float" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye" aria-label="WhatsApp par appointment lein">
+<a class="float" href="https://wa.me/923045976825?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye" aria-label="Appointment:":"Appointment:","Call: +92 304 5976825":"Call: +92 304 5976825","WhatsApp: +92 304 5976825":"WhatsApp: +92 304 5976825","Book an appointment on WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.54 0 11.88-5.34 11.88-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
 </a>
 
@@ -536,6 +614,43 @@ document.querySelectorAll('[data-count]').forEach(function(el){
   function step(t){if(!start)start=t;var p=Math.min((t-start)/1100,1);el.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step)}
   requestAnimationFrame(step);
 });
+
+// Language switcher: default English, Roman Urdu optional
+var UR={"Services": "Services", "Doctor & Timing": "Doctor aur Timing", "Clinic System": "Clinic System", "Patients": "Patients", "Contact": "Rabta", "Appointment": "Appointment", "Premium Dental Care — Kallur Kot, Bhakkar": "Premium Dental Care — Kallur Kot, Bhakkar", "Your Smile,": "Aapki Muskurahat,", "Our Identity.": "Hamari Pehchan.", "Painless, modern dental treatment in one place — implants, braces, whitening and complete family dental care. Book your appointment with a single WhatsApp message, no waiting.": "Painless aur modern dental treatment ek hi jagah — implants, braces, whitening aur complete family dental care. Appointment sirf ek WhatsApp message par, intezar ke baghair.", "WhatsApp Appointment": "WhatsApp Appointment", "View Services ↓": "Services Dekhein ↓", "Painless Treatment": "Painless Treatment", "Sterilized Instruments": "Sterilized Instruments", "Clear Price Upfront": "Price Pehle Wazeh", "100% Sterilized": "100% Sterilized", "Separate tools for every patient": "Har patient ke liye alag tools", "Healthy Smile, Confident Life": "Healthy Smile, Confident Life", "Trusted by patients": "Patients ka bharosa", "Clinic Hours": "Clinic Timing", "Mon–Sat • 9 AM – 9 PM": "Mon–Sat • 9 AM – 9 PM", "● Open on WhatsApp": "● WhatsApp par open", "Location": "Location", "Kallur Kot, Bhakkar": "Kallur Kot, Bhakkar", "Same-Day Appointment": "Same-Day Appointment", "For emergency pain": "Emergency dard ke liye", "Dental Services": "Dental Services", "Mon–Sat Timing": "Mon–Sat Timing", "Sterilized Tools": "Sterilized Tools", "WhatsApp Booking": "WhatsApp Booking", "Our Services": "Hamari Services", "Complete Dental": "Complete Dental", "Treatment": "Treatment", "Modern, safe and painless treatment for patients of all ages — in a clean environment, with sterilized instruments and clear pricing.": "Har umar ke patients ke liye modern, safe aur painless ilaj — saaf suthra mahol, sterilized instruments aur wazeh price ke saath.", "A permanent, natural solution for a missing tooth — strong, beautiful and long-lasting.": "Missing daant ka permanent aur natural hal — mazboot, khoobsurat aur lambi umar wala.", "Price on consultation": "Consultation par price", "Straighten crooked teeth — orthodontic treatment for both children and adults.": "Tedhay daanton ko seedha karein — bachon aur baron dono ke liye orthodontic treatment.", "Easy installments": "Asaan installments", "Bright white teeth in a single sitting — perfect for weddings and special occasions.": "Ek hi sitting mein chamaktay safed daant — shaadi aur khaas mauqon ke liye perfect.", "Same-day result": "Usi din result", "Root canal without pain — save your tooth, end the pain, complete with a cap.": "Dard ke baghair root canal — daant bachayein, dard khatam karein, cap ke saath complete.", "Single visit option": "Single visit option", "Strong, completely natural-looking crowns and bridges for broken or weak teeth.": "Tootay ya kamzor daant par mazboot aur bilkul natural-looking crown aur bridge.", "Premium material": "Premium material", "Gentle, friendly treatment for children — fillings, cleaning and fluoride treatment.": "Bachon ke liye naram aur dostana ilaj — filling, cleaning aur fluoride treatment.", "Child-friendly care": "Bachon ke liye dostana care", "Get Details →": "Maloomat lein →", "Clinic Gallery": "Clinic Gallery", "Our Clinic,": "Hamari Clinic,", "At a Glance": "Ek Nazar", "Modern equipment, a clean environment and comfortable treatment — a truly premium experience.": "Modern equipment, saaf suthra mahol aur araam deh treatment — bilkul premium experience.", "Modern Clinic": "Modern Clinic", "Latest dental equipment": "Latest dental equipment", "Painless Checkup": "Painless Checkup", "Comfortable environment": "Araam deh mahol", "Braces & Alignment": "Braces & Alignment", "A straight, beautiful smile": "Seedhi, khoobsurat muskurahat", "Expert Care": "Expert Care", "Care for every tooth": "Har daant ki hifazat", "Meet": "Apne Doctor se", "Your Doctor": "Milein", "At Khan Dental Clinic, every patient gets time, attention and honest advice. A complete checkup first, then treatment — no rushing, no hidden charges.": "Khan Dental Clinic mein har patient ko waqt, tawajjo aur saaf mashwara milta hai. Pehle mukammal checkup, phir ilaj — koi jaldi nahi, koi chhupa charge nahi.", "Complete checkup and advice before every treatment": "Har treatment se pehle mukammal checkup aur mashwara", "Sterilized instruments — separate for every patient": "Sterilized instruments — har patient ke liye alag", "Treatment price clear upfront, no surprises later": "Ilaj ki price pehle wazeh, baad mein koi surprise nahi", "Same-day appointment for emergency pain": "Emergency dard ke liye same-day appointment", "Book a Checkup": "Checkup Book Karein", "Expert Dental Team": "Expert Dental Team", "Modern clinic • Kallur Kot, Bhakkar": "Modern clinic • Kallur Kot, Bhakkar", "Clinic Timings": "Clinic Timings", "Kallur Kot, Bhakkar — both walk-ins and appointments are welcome.": "Kallur Kot, Bhakkar — walk-in aur appointment dono available hain.", "Monday – Saturday": "Monday – Saturday", "9:00 AM – 9:00 PM": "9:00 AM – 9:00 PM", "Sunday": "Sunday", "By appointment": "Appointment par", "Emergency": "Emergency", "Message on WhatsApp": "WhatsApp karein", "WhatsApp": "WhatsApp", "Book Appointment Now": "Abhi Appointment Lein", "Clinic Management System": "Clinic Management System", "Modern Clinic,": "Modern Clinic,", "Smart System": "Smart System", "Our clinic is modern not only in treatment but in its system too — your records, appointments and billing all stay safe and organized in one dashboard.": "Hamari clinic sirf ilaj mein nahi, system mein bhi modern hai — aapka record, appointment aur billing sab ek hi dashboard se mehfooz aur organized rehta hai.", "Patient Records": "Patient Records", "Every patient's history, X-rays and treatment records are digital — never lost.": "Har patient ki history, X-ray aur treatment record digital — kabhi gum nahi hota.", "Smart Appointments": "Smart Appointments", "Booking and reminder messages on WhatsApp — no waiting, treatment on time.": "WhatsApp se booking aur reminder message — intezar khatam, waqt par ilaj.", "Clear Billing": "Clear Billing", "Every charge clear on your bill — installments and payment history at a glance.": "Har charge wazeh bill par — installments aur payment history ek nazar mein.", "Digital Patient Record": "Digital Patient Record", "Appointments, records and billing from a tablet dashboard — all organized": "Tablet dashboard se appointment, record aur billing — sab organized", "Clinic Dashboard — At a Glance": "Clinic Dashboard — Ek Nazar Mein", "System Live": "System Live", "Appointments": "Appointments", "organized": "organized", "Patient records": "Patient records", "digital": "digital", "Billing": "Billing", "clear": "wazeh", "Reminders": "Reminders", "on WhatsApp": "WhatsApp par", "Patient Experience": "Patient Experience", "What Our": "Patients Kya", "Patients Say": "Kehte Hain", "Behind every smile is a story — of comfort, trust and honest treatment.": "Har muskurahat ke peechay ek kahani hai — araam, bharosa aur saaf ilaj ki.", "I was suffering badly from tooth pain, but the treatment was completely painless. The doctor explained everything first, then treated me with great care.": "Daant ke dard se bohat pareshan tha, lekin ilaj bilkul painless hua. Doctor sahab ne pehle sab samjhaya, phir araam se treatment kiya.", "I booked on WhatsApp and was called in on time — no long queues. The clinic is clean and the price was told to me upfront.": "WhatsApp par appointment li, waqt par bulaya gaya — koi lambi line nahi. Clinic saaf suthri hai aur price bhi pehle bata di gayi thi.", "My child's tooth was treated so gently that he wasn't scared at all. Now our whole family comes here for checkups.": "Bachay ke daant ka ilaj itnay araam se hua ke wo bilkul nahi dara. Ab poori family yahin checkup karwati hai.", "Dental Patient": "Dental Patient", "Parent & Patient": "Parent & Patient", "Just 3": "Sirf 3", "Easy Steps": "Asaan Steps", "Tap the button and send your name and your problem — that's all it takes.": "Button dabayein aur apna naam aur masla likh bhejein — bas itna sa kaam hai.", "Time Confirmed": "Waqt Confirm", "The clinic will confirm a suitable time for you — no long queues, no waiting.": "Clinic aapko munasib waqt confirm kar degi — koi lambi line, koi intezar nahi.", "Treatment Begins": "Ilaj Shuru", "Arrive on time, get your checkup, and get your smile back.": "Waqt par aayein, checkup karwayein aur apni muskurahat wapas payein.", "Does a root canal hurt?": "Kya root canal mein dard hota hai?", "No — with modern anesthesia, a root canal is completely painless. Most patients are treated comfortably in a single visit.": "Nahi — modern anesthesia ke saath root canal bilkul painless hota hai. Zyada tar patients ek hi visit mein araam se ilaj karwa lete hain.", "How do I get an appointment?": "Appointment kaisay milegi?", "Simply message us on WhatsApp:": "Sirf WhatsApp par message karein:", ". The clinic will confirm a suitable time for you. Walk-in patients are also welcome.": ". Clinic aapko munasib waqt confirm kar degi. Walk-in patients bhi aa saktay hain.", "Will I know the treatment price beforehand?": "Kya ilaj ki price pehle pata chal jati hai?", "Yes — after your checkup, the complete price is clearly told to you upfront, so there are no surprises later. Easy installments are also available on some treatments.": "Ji haan — checkup ke baad mukammal price pehle wazeh bata di jati hai, taake baad mein koi surprise na ho. Kuch treatments par easy installments bhi available hain.", "What are the clinic timings?": "Clinic ki timing kya hai?", "Monday to Saturday, 9 AM to 9 PM. On Sunday by appointment, and for emergencies, contact us on WhatsApp.": "Monday se Saturday, subah 9 bajay se raat 9 bajay tak. Sunday ko appointment par, aur emergency mein WhatsApp par rabta karein.", "Tooth Pain Doesn't Wait —": "Daant Ka Dard Intezar Nahi Karta —", "Neither Should You": "Aap Bhi Na Karein", "Message us on WhatsApp now — we will reply soon and confirm your appointment time.": "Abhi WhatsApp par message karein, hum jald jawab dein ge aur aapka waqt confirm kar dein ge.", "Call Now": "Call Karein", "Book Your": "Aaj Hi", "Appointment Today": "Appointment Lein", "Khan Dental Clinic — Kallur Kot, Bhakkar. Premium dental care with painless treatment and WhatsApp appointments.": "Khan Dental Clinic — Kallur Kot, Bhakkar. Premium dental care, painless treatment aur WhatsApp appointment ke saath.", "WhatsApp Message": "WhatsApp Message", "Address": "Address", "Timing": "Timing", "Mon–Sat, 9 AM – 9 PM": "Mon–Sat, 9 AM – 9 PM", "Premium dental care in Kallur Kot, Bhakkar — painless treatment, sterilized instruments and WhatsApp appointments.": "Kallur Kot, Bhakkar mein premium dental care — painless treatment, sterilized instruments aur WhatsApp appointment.", "Quick Links": "Quick Links", "Demo website by": "Demo website by", "Photos: Pexels (free license)": "Photos: Pexels (free license)", "Happy patient admiring her new smile at Khan Dental Clinic": "Khan Dental Clinic mein khush patient apni nayi muskurahat dekhti hui", "Dentist caring for a patient in a modern dental clinic": "Modern dental clinic mein dentist patient ki care karti hui", "Dentist and assistant examining a patient": "Dentist aur assistant patient ka checkup karte hue", "Patient smiling with braces": "Braces ke saath muskurati hui patient", "Dentist examining a patient's teeth": "Dentist patient ke daanton ka muaina karta hua", "Doctor at Khan Dental Clinic in a modern clinic": "Khan Dental Clinic ke doctor modern clinic mein", "Dentist viewing a patient's digital record on a tablet": "Dentist tablet par patient ka digital record dekhti hui", "Appointment:":"Appointment:","Call: +92 304 5976825":"Call: +92 304 5976825","WhatsApp: +92 304 5976825":"WhatsApp: +92 304 5976825","Book an appointment on WhatsApp": "WhatsApp par appointment lein"};
+var textNodes=[],attrNodes=[],linkNodes=[];
+(function(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    var t=n.parentNode&&n.parentNode.tagName;
+    if(t==='SCRIPT'||t==='STYLE')return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT}});
+  var n;while(n=w.nextNode())textNodes.push({n:n,en:n.nodeValue});
+  document.querySelectorAll('[alt],[aria-label]').forEach(function(el){
+    ['alt','aria-label'].forEach(function(a){if(el.hasAttribute(a))attrNodes.push({el:el,a:a,en:el.getAttribute(a)})})});
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){linkNodes.push({a:a,ur:a.getAttribute('href')})});
+})();
+var WA_EN=[["mujhe%20appointment%20chahiye","I%20would%20like%20an%20appointment"],["mujhe%20dental%20implant%20ki%20maloomat%20chahiye","I%20would%20like%20information%20about%20dental%20implants"],["mujhe%20braces%20ki%20maloomat%20chahiye","I%20would%20like%20information%20about%20braces"],["mujhe%20teeth%20whitening%20karwani%20hai","I%20would%20like%20teeth%20whitening"],["mere%20daant%20mein%20dard%20hai","I%20have%20tooth%20pain"],["mujhe%20crown%20ki%20maloomat%20chahiye","I%20would%20like%20information%20about%20crowns"],["bachay%20ke%20daant%20ka%20checkup%20karwana%20hai","I%20would%20like%20a%20dental%20checkup%20for%20my%20child"],["mujhe%20checkup%20karwana%20hai","I%20would%20like%20a%20dental%20checkup"]];
+function setLang(lang){
+  var ur=lang==='ur';
+  textNodes.forEach(function(o){var k=o.en.trim();o.n.nodeValue=ur&&UR[k]?o.en.replace(k,UR[k]):o.en});
+  attrNodes.forEach(function(o){o.el.setAttribute(o.a,ur&&UR[o.en]?UR[o.en]:o.en)});
+  linkNodes.forEach(function(o){var h=o.ur;if(!ur)WA_EN.forEach(function(m){h=h.split(m[0]).join(m[1])});o.a.setAttribute('href',h)});
+  document.documentElement.lang=ur?'ur-Latn':'en';
+  document.title=ur?'Khan Dental Clinic — Kallur Kot, Bhakkar | Premium Dental Care':'Khan Dental Clinic — Kallur Kot, Bhakkar | Premium Dental Care';
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    var on=b.dataset.lang===lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+  try{localStorage.setItem('khan-lang',lang)}catch(e){}
+}
+document.querySelectorAll('.lang-switch button').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+var saved='en';try{saved=localStorage.getItem('khan-lang')||'en'}catch(e){}
+setLang(saved==='ur'?'ur':'en');
+// Mobile menu
+var burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+if(burger&&menu){burger.addEventListener('click',function(){
+  var open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open);burger.textContent=open?'✕':'☰'});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰'})})}
 </script>
 </body>
 </html>
