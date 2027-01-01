@@ -23,14 +23,12 @@ jobs:
                     logo = max(uris, key=len)
                     print('logo data uri length', len(logo))
                     old = subprocess.check_output(['git','show','3d9c2e37e920e2331b32424350628f26107b37fa:index.html']).decode('utf-8')
-                    img = '<img src="' + logo + '" alt="Khan Dental Clinic logo" style="width:100%;height:100%;min-width:40px;min-height:40px;object-fit:cover;border-radius:50%;display:block">'
-                    needle = '\U0001F9B7'
-                    positions = [m.start() for m in re.finditer(re.escape(needle), old)]
-                    print('tooth logo positions', positions)
-                    assert positions, 'tooth logo placeholder not found in old file'
-                    targets = [positions[0]] + ([positions[-1]] if len(positions) > 1 else [])
-                    for pos in sorted(targets, reverse=True):
-                        old = old[:pos] + img + old[pos+len(needle):]
+                    img = '<img src="' + logo + '" alt="Khan Dental Clinic logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">'
+                    pattern = r'<span class="mark">.*?</span>'
+                    replacement = '<span class="mark">' + img + '</span>'
+                    old, count = re.subn(pattern, replacement, old, count=1, flags=re.S)
+                    print('mark replacements', count)
+                    assert count == 1
                     assert logo in old
                     open('index.html','w',encoding='utf-8').write(old)
                     print('restored bytes', len(old.encode('utf-8')))
